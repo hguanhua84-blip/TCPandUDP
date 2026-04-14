@@ -1,9 +1,14 @@
 #include "errorhandle.h"
 #include<QDir>
 #include<QStandardPaths>
-ErrorHandle::ErrorHandle(QObject *parent) : QObject(parent)
+ErrorHandle::ErrorHandle(QObject *parent) : QObject(parent),
+    logFile(nullptr),
+    logStream(nullptr),
+    logggingEnabled(true),  // 默认启用日志
+    logPath("")
 {
-
+    qDebug() << "ErrorHandle 构造函数被调用";
+    initLogFile();
 }
 ErrorHandle::~ErrorHandle(){
     if(logStream){
@@ -74,14 +79,15 @@ void ErrorHandle::logError(const QString &context,const QString &error,ErrorLeve
     }
 
     QMutexLocker locker(&logMutex); //保护日志写入的互斥
-    rollLog(); //按大小判断是否滚动
     reopenForToday_unlocked(); //按日期判断是否切换
+    rollLog(); //按大小判断是否滚动
+
 
     QString timestamp=QDateTime::currentDateTime().toString("yyyy-MM-dd hh:mm:ss");
     QString levelStr=errorLevelToString(level);
 
     //统一日志格式：[时间][级别][来源] 内容
-    QString logMessage=QString("[%1][%2][$3] %4")
+    QString logMessage=QString("[%1][%2][%3] %4")
             .arg(timestamp)
             .arg(levelStr)
             .arg(context)
@@ -107,7 +113,7 @@ void ErrorHandle::setLogFile(const QString &filename){
 
     //尝试打开新的日志文件
     logFile=new QFile(filename);
-    if(logFile->open(QIODevice::WriteOnly) | QIODevice::Append){
+    if(logFile->open(QIODevice::WriteOnly | QIODevice::Append)){
         logStream=new QTextStream(logFile);
         logPath=filename;
 
@@ -160,7 +166,7 @@ QString ErrorHandle::errorLevelToString(ErrorLevel level){
 //功能：持锁状态下写入日志行并刷新
 void ErrorHandle::wtiteToLog(const QString &message){
     if(logStream){
-        *logStream<<message;
+        *logStream<<message<<"\n";
         logStream->flush(); //显示刷新，确保立即落盘
     }
 }
@@ -170,6 +176,8 @@ void ErrorHandle::rollLog(qint64 maxBytes){
     if(logPath.isEmpty() || !logFile){
         return;
     }
+
+    if(logFile->size() < maxBytes) return;
 
     //生成带时间戳的滚动文件名
     QString timeSuffix=QDateTime::currentDateTime().toString("yyyyMMdd_hhmmss");
@@ -189,7 +197,7 @@ void ErrorHandle::rollLog(qint64 maxBytes){
     setLogFile(logPath);
 }
 
-//功能：按日期切换日志（需先持锁）
+//功能：按日期切换日志（需先持锁） 1.查有无logpath log 2.业务逻辑 3.文件，文件流刷新 4.释放旧指针
 void ErrorHandle::reopenForToday_unlocked(){
     if(logPath.isEmpty()){
         return;
@@ -201,7 +209,7 @@ void ErrorHandle::reopenForToday_unlocked(){
 
     QString appDataPath=QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
     QDir().mkpath(appDataPath); //确保目录存在
-    QString newPath=QString("%1TCPandUDP_%2.log").arg(appDataPath).arg(today);
+    QString newPath = QString("%1/%2.log").arg(appDataPath).arg(today);
 
     logStream->flush();
     logFile->close();
@@ -213,5 +221,31 @@ void ErrorHandle::reopenForToday_unlocked(){
     logStream=nullptr;
     logFile=nullptr;
 
-    setLogFile(logPath);
+    setLogFile(newPath);
+}
+
+//功能：开启/关闭日志写盘
+void ErrorHandle::setLoggingEnabled(bool enabled){
+    logggingEnabled=enabled;
+}
+
+//功能：初始化，切换当前日志，创建目录和文件
+void ErrorHandle::initLogFile(){
+    //日志目录
+    QString appDataPath=QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    QDir().mkpath(appDataPath);
+    qDebug()<<appDataPath;
+    // 日志文件名：按日期分片
+    QString today = QDate::currentDate().toString("yyMMdd");
+
+    QString Path = QString("%1/%2.log").arg(appDataPath).arg(today);
+    qDebug() <<"Sdasdasdsadsadsadsadsa";
+    qDebug() << "尝试创建日志文件:" << Path;
+    setLogFile(Path);
+
+    //写入启动标记，便于分隔进程启动
+    if(logStream){
+        wtiteToLog("===TCPandUDP启动===");
+    }
+
 }

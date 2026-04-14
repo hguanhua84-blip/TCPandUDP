@@ -100,7 +100,7 @@ private:
 #define LOG_INFO(context,message)\
     ErrorHandle::instance().logError(context,message,ErrorHandle::Info)
 
-#define LOG_ERROR(type,level,message,parent)\
+#define LOG_ERROR_DETAIL(type,level,message,parent)\
     ErrorHandle::instance().handleError(type,level,message,parent)
 
 
