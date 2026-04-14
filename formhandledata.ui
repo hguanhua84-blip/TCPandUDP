@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>FormHandleData</class>
+ <widget class="QWidget" name="FormHandleData">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>587</width>
+    <height>454</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QTabWidget" name="tabWidget">
+     <property name="styleSheet">
+      <string notr="true">QTabBar::tab:selected {
+    border-bottom: 2px solid #0078d4;  /* 蓝色下划线 */
+}
+QTabBar::tab {
+
+
+    padding: 5px;     /* 上下左右内边距，不区分状
+}</string>
+     </property>
+     <property name="currentIndex">
+      <number>1</number>
+     </property>
+     <widget class="FormHandleDataChange" name="tab">
+      <attribute name="title">
+       <string>数据转换</string>
+      </attribute>
+     </widget>
+     <widget class="FormHandleDataCheck" name="tab_2">
+      <attribute name="title">
+       <string>数据校验</string>
+      </attribute>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>FormHandleDataChange</class>
+   <extends>QWidget</extends>
+   <header>formhandledatachange.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>FormHandleDataCheck</class>
+   <extends>QWidget</extends>
+   <header>formhandledatacheck.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

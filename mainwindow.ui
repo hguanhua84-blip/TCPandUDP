@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1000</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1000</width>
+    <height>800</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>TCP/UDP协议网络调试助手</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QTabBar::tab:selected {
+    border-bottom: 2px solid #0078d4;  /* 蓝色下划线 */
+}
+/* 确保文字垂直居中 */
+QTabBar {
+    qproperty-drawBase: false;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="minimumSize">
+    <size>
+     <width>0</width>
+     <height>0</height>
+    </size>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QTabBar::tab {
+
+    padding: 8px 15px;     /* 上下左右内边距，不区分状
+}</string>
+   </property>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QTabBar::tab {
+
+
+    padding: 5px;     /* 上下左右内边距，不区分状
+}</string>
+      </property>
+      <property name="currentIndex">
+       <number>1</number>
+      </property>
+      <widget class="FormTCPServer" name="tab">
+       <attribute name="title">
+        <string>TCP协议服务器</string>
+       </attribute>
+      </widget>
+      <widget class="FormTCPClient" name="tab_2">
+       <attribute name="title">
+        <string>TCP协议客户端</string>
+       </attribute>
+      </widget>
+      <widget class="FormUDPServer" name="tab_3">
+       <attribute name="title">
+        <string>UDP协议服务器</string>
+       </attribute>
+      </widget>
+      <widget class="FormUDPClient" name="tab_4">
+       <attribute name="title">
+        <string>UDP协议客户端</string>
+       </attribute>
+      </widget>
+      <widget class="FormHandleData" name="tab_5">
+       <attribute name="title">
+        <string>数据转换</string>
+       </attribute>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1000</width>
+     <height>21</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>FormTCPServer</class>
+   <extends>QWidget</extends>
+   <header>formtcpserver.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>FormTCPClient</class>
+   <extends>QWidget</extends>
+   <header>formtcpclient.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>FormUDPServer</class>
+   <extends>QWidget</extends>
+   <header>formudpserver.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>FormUDPClient</class>
+   <extends>QWidget</extends>
+   <header>formudpclient.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>FormHandleData</class>
+   <extends>QWidget</extends>
+   <header>formhandledata.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
